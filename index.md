@@ -17,7 +17,7 @@
 ### F
 - filter : Observable<T> filter(Predicate<? super T> predicate) ,  filter에 전달 된 함수가 true 를 리턴하는데이타만 배포 됩니다.
 - first : first(default) Observable 의 첫 번째 값을 가져옴. 만약 해당 값이 없으면 기본값을 반환함.   
-- flatMap :  flatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper)  , map 과 동일하지만 리턴 값이 Observable 입니다. 다만 이후에 해당 Observable 이 발행 되는 것이 아니라 그 Observable 이 배포하는 데이타들이 Marge 되어 배포 됩니다. 
+- [flatMap](flatmap) :  flatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper)  , map 과 동일하지만 리턴 값이 Observable 입니다. 다만 이후에 해당 Observable 이 발행 되는 것이 아니라 그 Observable 이 배포하는 데이타들이 Marge 되어 배포 됩니다. 
   - flatMap 과 비슷한 동작을 하는 함수로 concatMap이 있는데 다만 flatMap은 marge 되고 concatMap은 concat 됩니다. 이 두 경우 의 차이는 각 Observable A 와 B 가 리턴 될떄. A에서 발행된 데이탇 A1, A2, A3 가 B에서 발행된 데이타 B1,B2,B3가 있을 때.  concat은 A3가 배포된 이후 B1이 배포되는 것을 보장 하나 merge 는 보장 하지 않 습니다.   
 - fromArray : Observable.fromArray(T...)  배열의 원소를 발행 해주는 함수 입니다. T... 형태의 인자를 받기 때문에 여러개의 인자를 전달 할 수 있지만 여러개의 배열을 전달 하면 배열의 개별 인자가 아닌 각각의 배열을 발행 합니다.
 - fromCallable : _//TODO_
