@@ -17,7 +17,7 @@ IntStream.of(intArray).boxed().toArray(Integer[]::new);
     Observable.fromIterable(x.toList()).subscribe({i->println(i)})
     ~~~
 
-  - int[] -> String[]
+- int[] -> String[]
     ~~~java
     @Test
     public void intToString() throws Exception {
