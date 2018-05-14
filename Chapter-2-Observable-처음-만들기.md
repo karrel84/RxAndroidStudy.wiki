@@ -27,8 +27,8 @@ IntStream.of(intArray).boxed().toArray(Integer[]::new);
            System.out.println("str : " + str);
        }
 
-   }
-   ~~~
+    }
+    ~~~
 
 PublishSubject 는 이벤트 버스로 활용 가능
 -------------   
@@ -50,21 +50,22 @@ Single 클래스의 5가지 예시 전부 다 알아야 하는 것인가?
 
 아래의 코드는 서로 다른가?
 -------------
-        
-    String[] dt = {"1", "2", "3", "4"};
+
+~~~        
+String[] dt = {"1", "2", "3", "4"};
     
-    // 1
-    Observable<Long> interval = Observable.interval(1000L, TimeUnit.MILLISECONDS);
-    interval.take(dt.length);
+// 1
+Observable<Long> interval = Observable.interval(1000L, TimeUnit.MILLISECONDS);
+interval.take(dt.length);
     
-    // 2
-    Observable<Long> interval = Observable.interval(1000L, TimeUnit.MILLISECONDS)
+// 2
+Observable<Long> interval = Observable.interval(1000L, TimeUnit.MILLISECONDS)
 							.take(dt.length);
     
-    // print
-    interval.map(i -> i.intValue())
+// print
+interval.map(i -> i.intValue())
                 .map(i -> dt[i])
                 .subscribe(i -> System.out.println(i));
-    
+~~~
 
 
