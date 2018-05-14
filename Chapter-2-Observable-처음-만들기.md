@@ -8,14 +8,16 @@ IntStream.of(intArray).boxed().toArray(Integer[]::new);
 -------------
 - java 8에서 함수형 프로그래밍을 따라가기 위해 이런 API 를 만들기 시작함.
 - 코틀린에서는 어떻게 쓰는건지?
-  - `rxkotlin` 사용할 때         
-     asObservable 사용 
-  - `rxjava` 사용할 때   
+  - `rxkotlin` 사용할 때  
+     asObservable 사용
+
+  - `rxjava` 사용할 때
     ~~~java
-    val x  = intArrayOf(10,20,30)     
+    val x  = intArrayOf(10,20,30)
     Observable.fromIterable(x.toList()).subscribe({i->println(i)})
-    ~~~ 
-  - int[] -> String[] 
+    ~~~
+
+  - int[] -> String[]
     ~~~java
     @Test
     public void intToString() throws Exception {
