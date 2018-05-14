@@ -30,7 +30,9 @@ IntStream.of(intArray).boxed().toArray(Integer[]::new);
     ~~~
 
 PublishSubject 는 이벤트 버스로 활용 가능
--------------   
+-------------
+[PublishSubject를 이용한 RxEventBus 샘플](https://github.com/karrel84/RxAndroidStudy/tree/master/Chapter02/PublishSubjectSample)  
+코틀린, 코틀린 익스텐션 펑션, 안드로이드 익스텐션, 앙코, 안드로이드 라이프사이클을 이용
 
 ReplaySubject 는 내부적으로 흘러들어오는 데이터들을 모두 갖고있을거 같은데     
 데이터를 많이 가지고있다가 버퍼가 감당하지 못하면 터져버리는 것 인가요?    
