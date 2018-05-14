@@ -32,5 +32,23 @@ onNext, onComplete를 사용하는 비슷한 개념같은데 차이점이 무엇
 Single 클래스의 5가지 예시 전부 다 알아야 하는 것인가?    
 -------------
 
+아래의 코드는 서로 다른가?
+-------------
+        
+    String[] dt = {"1", "2", "3", "4"};
+    
+    // 1
+    Observable<Long> interval = Observable.interval(1000L, TimeUnit.MILLISECONDS);
+    interval.take(dt.length);
+    
+    // 2
+    Observable<Long> interval = Observable.interval(1000L, TimeUnit.MILLISECONDS)
+							.take(dt.length);
+    
+    // print
+    interval.map(i -> i.intValue())
+                .map(i -> dt[i])
+                .subscribe(i -> System.out.println(i));
+    
 
 
