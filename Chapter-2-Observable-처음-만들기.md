@@ -88,7 +88,7 @@ interval.map(i -> i.intValue())
 ~~~java
 interval.take(dt.length);
 ~~~
-위 처럼 사용한다면 take가 적용된 Publisher는 반환되고 사라지고 take가 적용되지 않은 상태이다
+위 처럼 사용한다면 take가 적용된 Publisher는 **반환**되고 사라지고 take가 적용되지 않은 상태이다
 ~~~java
 interval = interval.take(dt.length);
 ~~~
@@ -96,7 +96,7 @@ interval = interval.take(dt.length);
 
 왜냐하면 함수형 프로그래밍 이기때문이다  
 우리가 일반적으로 자바 기반으로 생각할 때는 해당 객체에 값을 변경한 후 그 객체를 전달받는 것이라고 생각하지만  
-Rx는 함수형 프로그래밍 이기때문에 .take()를 할 때 해당 함수가 리턴되는 것이다  
+Rx는 함수형 프로그래밍 이기때문에 .take()를 할 때 해당 **함수가 리턴**되는 것이다  
 o = interval 이면 interval 함수가 리턴되고  
 o = interval.take() 를 하면 interval 함수를 통해 take() 함수가 덧붙은 함수가 리턴되는 것이다  
       
