@@ -11,8 +11,24 @@ IntStream.of(intArray).boxed().toArray(Integer[]::new);
   - **rxkotlin** 사용할 때    
      asObservable 사용
   - **rxjava** 사용할 때   
+    ~~~
     val x  = intArrayOf(10,20,30)        
     Observable.fromIterable(x.toList()).subscribe({i->println(i)})
+    ~~~
+  - int[] -> String[]
+    ~~~
+    @Test
+    public void intToString() throws Exception {
+       int[] intArray = {400, 500, 600};
+
+       String[] strArray = Arrays.stream(intArray).mapToObj(String::valueOf).toArray(String[]::new);
+
+       for (String str : strArray) {
+           System.out.println("str : " + str);
+       }
+
+   }
+   ~~~
 
 PublishSubject 는 이벤트 버스로 활용 가능
 -------------   
