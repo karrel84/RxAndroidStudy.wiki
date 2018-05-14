@@ -81,7 +81,7 @@ interval.map(i -> i.intValue())
 ~~~
 
 [공식문서 take 참고](http://reactivex.io/RxJava/2.x/javadoc/io/reactivex/Flowable.html#take-long-)
-> Returns a new Publisher by applying a function that you supply to each item emitted by the source Publisher that > returns a Publisher, and then emitting the items emitted by the most recently emitted of these Publishers and > delays any error until all Publishers terminate.
+> Returns a new Publisher by applying a function that you supply to each item emitted by the source Publisher that  returns a Publisher, and then emitting the items emitted by the most recently emitted of these Publishers and delays any error until all Publishers terminate.
     
 다른 Operator와 마찬가지로 take도 해당 스트림에 적용되는 것이 아니고
 해당 스트림에 추가로 Operator가 적용된 Publisher를 반환하는 형태이다. 
