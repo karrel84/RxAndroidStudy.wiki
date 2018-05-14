@@ -51,6 +51,9 @@ Rx의 Stream와 Java 1.8의 Stream과 차이점은 무엇일까요?
 자바9의 Publisher가 Observable.create처럼    
 onNext, onComplete를 사용하는 비슷한 개념같은데 차이점이 무엇인가요? 
 -------------   
+- Rx로 변환할 때 브릿지 역할을 한다.
+- `retro lambda`와 `java 8 lambda`가 lambda함수라는 컨셉에 대한 각기 다른 구현체인 것 처럼   
+  `java 9 Publisher`와 `rxjava Observable`는 결국 공통 부분을 가진 다른 구현체이다.
 
 Single 클래스의 5가지 예시 전부 다 알아야 하는 것인가?    
 -------------
