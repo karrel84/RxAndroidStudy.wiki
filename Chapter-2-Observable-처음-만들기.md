@@ -11,7 +11,7 @@ IntStream.of(intArray).boxed().toArray(Integer[]::new);
   - **rxkotlin** 사용할 때    
      asObservable 사용
   - **rxjava** 사용할 때   
-    val x  = intArrayOf(10,20,30)    
+    val x  = intArrayOf(10,20,30)        
     Observable.fromIterable(x.toList()).subscribe({i->println(i)})
 
 PublishSubject 는 이벤트 버스로 활용 가능
