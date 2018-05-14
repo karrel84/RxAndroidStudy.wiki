@@ -7,7 +7,7 @@ IntStream.of(intArray).boxed().toArray(Integer[]::new);
 원래 이런 코드를 자주 쓰나요? Int[] -> Integer[] 다른 방법은?
 -------------
 - java 8에서 함수형 프로그래밍을 따라가기 위해 이런 API 를 만들기 시작함.
-- 코틀린에서는 어떻게 쓰는건지?
+- 코틀린에서 `IntArray`는 어떻게 사용하는가?
   - `rxkotlin` 사용할 때  
      asObservable 사용
 
