@@ -43,8 +43,11 @@ ReplaySubject 는 내부적으로 흘러들어오는 데이터들을 모두 갖�
   - 만약 입력을 고정값으로 정하면(10개정도) 기준을 정하기가 모호함. 모호하면 불안정하여 사용 빈도가 적을 것 같음.
   - 예를들어 Slack에서 접속하면 대화방의 4~10개정도의 대화가 보이는데 이런 케이스에서 사용 가능할 듯 하다.
 
-Rx의 Stream와 자바 1.8의 Stream과 차이점은 무엇일까요?    
+Rx의 Stream와 Java 1.8의 Stream과 차이점은 무엇일까요?    
 -------------
+- Rx의 Stream과 Java 1.8의 Stream은 서로 개념은 비슷한데 Rx는 각각의 언어의 맞게 구현체를 만들어준 것으로 보임.
+- [stackoverflow / Difference between Java 8 streams and RxJava observables](https://stackoverflow.com/questions/30216979/difference-between-java-8-streams-and-rxjava-observables)
+- 정확하게 차이를 정의하기 어려워 추후 과제로..
 
 자바9의 Publisher가 Observable.create처럼    
 onNext, onComplete를 사용하는 비슷한 개념같은데 차이점이 무엇인가요? 
