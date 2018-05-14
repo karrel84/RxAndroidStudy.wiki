@@ -1,7 +1,16 @@
-AsyncSubject을 어떤 경우에 사용할 수 있을까요?        
-         
+AsyncSubject을 어떤 경우에 사용할 수 있을까요?   
+- 정의는 마지막으로 발행된 값만 받는다
+- 왜 Async로 Naming을 했을까?
+        
 IntStream.of(intArray).boxed().toArray(Integer[]::new);    
 원래 이런 코드를 자주 쓰나요? Int[] -> Integer[] 다른 방법은?
+- java 8에서 함수형 프로그래밍을 따라가기 위해 이런 API 를 만들기 시작함.
+- 코틀린에서는 어떻게 쓰는건지?
+  - rxkotlin 사용할 때    
+     asObservable 사용
+  - rxjava 사용할 때   
+     val x  = intArrayOf(10,20,30)    
+     Observable.fromIterable(x.toList()).subscribe({i->println(i)})
 
 PublishSubject 는 이벤트 버스로 활용 가능합니다.   
 
