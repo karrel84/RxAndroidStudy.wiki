@@ -11,12 +11,12 @@ IntStream.of(intArray).boxed().toArray(Integer[]::new);
   - rxkotlin 사용할 때    
      asObservable 사용
   - rxjava 사용할 때   
-    ~~~
+    ~~~java
     val x  = intArrayOf(10,20,30)        
     Observable.fromIterable(x.toList()).subscribe({i->println(i)})
     ~~~
   - int[] -> String[]
-    ~~~
+    ~~~java
     @Test
     public void intToString() throws Exception {
        int[] intArray = {400, 500, 600};
@@ -51,7 +51,7 @@ Single 클래스의 5가지 예시 전부 다 알아야 하는 것인가?
 아래의 코드는 서로 다른가?
 -------------
 
-~~~        
+~~~java        
 String[] dt = {"1", "2", "3", "4"};
     
 // 1
