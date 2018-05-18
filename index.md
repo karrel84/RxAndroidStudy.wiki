@@ -7,8 +7,10 @@
 ### B
 - BehaviorSubject : 생성시 기본값을 가지고 있으며,  구독 시 최근 값이나 기본값을 전달 하고, 이후 발생 되는 데이타를 전달 합니다. 
 ### C
+- concat : 입력된 Observable을 Observable 단위로 이어 붙여줍니다.
 - ConnectableObservable : .publish()로 생성 되먀,  구독자가 subscribe 을 해도 바로 데이타를 발생 시키지 않고. connect()를 호출 한 이후 부터 데이타를 발행 합니다.  
 - create :  Observable.create<T>{emitter : ObservableEmitter<T> -> {}}  emitter의 OnNext나 onError, onComplete 를 직접 호출 하여  데이타를 발생 할 수 있는 생성 함 수 입니다.  
+- combineLastest : 처음에 각 Observable에서 데이터를 발행한 후에는 어디서 값을 발행하던 최신 값으로 갱신합니다.
 ### D
  - Disposable interface :  subscribe 에서 반환 되고, Observable 에 더이상 데이타를 발행 하지 않도록 구독을 해지 하는 함수 입니다. 
  보통 Observable Contract 에 따르면 onComplete 가 호출 되면 자동으로 dispose()를 호출해서 구독 관계를 해지 합니다. dispose()와 isDispose()를 포함 하고 있습니다.   
@@ -46,6 +48,7 @@
 ### R
 - reduce : Maybe<T> reduce(BiFunction<T, T, T> reducer) ,   인자로 받은 reducer를 이용하여 발행된 데이타를 모두 합친 후 반환합니다.  리듀서의 첫번재 적용에서는 첫번째와 두번째 배포 데이타를 사용하며 세번째 부터는 첫번째로 앞선 결과값을 두번째로는 다음 배포 데이타를 전달 합니다. 
 - ReplaySubject : 구독자가 새로 생기면 발행 된 데이타를 처음부터 다시 발행 합니다.  따라서 메모리 누수를 주의 해야 합니다. 
+- merge : 최신 데이터 여부와 상관없이 각 Observable에서 발행하는 데이터를 그대로 출력합니다.
 ### S
 - Single : 단일 원소만 말행하고 종료되는 Observable 의 특수한 형태 입니다. _단 Observable 의 하위 구현체 거나 한건 아닙니다._  만약 두번째 원소가 발행 된다면. IllegalArgumentException 이 발생 합니다.
 - Subject : 차가운 Observable 을 뜨거운 Observable 로 변환 하여 줍니다. Observable 을 상속 하고 Observer 를 구현하여  Observable 도로 구독자로도 사용 될 수 있습니다.    
@@ -68,5 +71,5 @@
 ### X
 ### Y
 ### Z
-
+- zip : 입력 Observable에서 데이터를 모두 새로 발행했을 때 그것을 합해줍니다.
  
