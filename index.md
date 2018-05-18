@@ -57,6 +57,7 @@
   - subscribe(Consumer<? super T> onNext,Consumer<? super Throwable>onError)
   - subscribe(Consumer<? super T> onNext,Consumer<? super Throwable>onError, Action onComplete)
   - subscribe(Consumer<? super T> onNext,Consumer<? super Throwable>onError, Action onComplete, Consumer<? super Disposable> onSubscribe)  
+- scan : reduce와 비슷하게 발행되는 데이터들의 연산결과를 누적하여 다음 발행시 누적한 데이터를 노출합니다. reduce와 다른점은 마지막 결과 1번만 발행하는것이 아니고, 발행되는 데이터의 갯수만큼 누적 데이터를 발행하게 됩니다.(이것이 reduce는 Maybe를 반환하고, scan은 Observable을 반환하는 이유입니다.)
 ### T
 - take : Observable<T> take(long count) :  앞에서 부터 몇개만 취득 한다. 
 - taskLast : Observable<T> takeLast(int count) : 뒤에서 부터 N개 만 취득한다. 
