@@ -27,3 +27,26 @@ reduce
 -----------
 - 발행한 데이터를 모두 사용하여 어떤 최종 결과 데이터를 합성한다.
 - [1,2,3] --> (1(2(3))) 과 같은 결과를 만들어 낼 수 있다.
+
+
+-- TBD--
+--
+순수함수 : observable 에 함수를 담아서
+interval = interval()
+interval.take
+
+interval().take
+
+
+annotation processor 의 용법
+* compile 정도에서 미리 걸러내서 좋다.
+* proguard 에서도 사용하기 좋다.
+
+
+Predicate - filter
+Consumer - 값을 소비한다. 리턴이 없다. accept
+Function - 값을 받아서 리턴한다. map
+
+
+함수형 프로그램밍에서는 함수가 일급 객체이다.
+그래서 그냥 누구의 함수인지 상관없이 함수를 받아서 호출 할 수 있다
