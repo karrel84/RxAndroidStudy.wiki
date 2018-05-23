@@ -4,16 +4,22 @@
 ### 0-9
 ### A
 - AsyncSubject : Observable 에서 어떤 데이타가 발행 되던 간에 마지막에 발행 된 데이타만 구독자에게 전달 됩니다. 
+- amb : _//TODO_
+- all : _//TODO_
 ### B
 - BehaviorSubject : 생성시 기본값을 가지고 있으며,  구독 시 최근 값이나 기본값을 전달 하고, 이후 발생 되는 데이타를 전달 합니다. 
+- buffer : _//TODO_
 ### C
 - concat : 입력된 Observable을 Observable 단위로 이어 붙여줍니다.
 - ConnectableObservable : .publish()로 생성 되먀,  구독자가 subscribe 을 해도 바로 데이타를 발생 시키지 않고. connect()를 호출 한 이후 부터 데이타를 발행 합니다.  
 - create :  Observable.create<T>{emitter : ObservableEmitter<T> -> {}}  emitter의 OnNext나 onError, onComplete 를 직접 호출 하여  데이타를 발생 할 수 있는 생성 함 수 입니다.  
 - combineLastest : 처음에 각 Observable에서 데이터를 발행한 후에는 어디서 값을 발행하던 최신 값으로 갱신합니다.
+- concatMap : _//TODO_
 ### D
  - Disposable interface :  subscribe 에서 반환 되고, Observable 에 더이상 데이타를 발행 하지 않도록 구독을 해지 하는 함수 입니다. 
- 보통 Observable Contract 에 따르면 onComplete 가 호출 되면 자동으로 dispose()를 호출해서 구독 관계를 해지 합니다. dispose()와 isDispose()를 포함 하고 있습니다.   
+ 보통 Observable Contract 에 따르면 onComplete 가 호출 되면 자동으로 dispose()를 호출해서 구독 관계를 해지 합니다. dispose()와 isDispose()를 포함 하고 있습니다.  
+- defer : _//TODO_ 
+- distinct : _//TODO_
  
 ### E
 ### F
@@ -30,8 +36,11 @@
   - 코틀린의 List는 역시 fromIterable 을 쓰는데 역시 Iterator()를 쓰지 않고.  fromIterable(li) 를 사용합니다.
 - Flowable : _//TODO_
 ### G
+- groupBy : _//TODO_
 ### H
 ### I
+- interval : _//TODO_
+- intervalRange : _//TODO_
 ### J
 - just : Observable.Just(T!, ... )  주어진 아이템들을 발행 해줍니다. 원형에서 볼 수 있듯이 null 을 파라미터로 줄 수 없습니다. 단 Rxjava 에서 인자는 10개까지만 가능하다. 
 ### K
@@ -40,6 +49,7 @@
 ### M
 - map : map(Function<? super T, ? extends R> mapper)  ,  전달 된 데이타에 인자로 입력 된 함수를 적용한다.  
 - Maybe : 하나의 원소만 발행 가능한 Observable의 특수한 형태 입니다. 하지만 Single 이 하나를 발행 하고 바로 종료 되는 것과 다르게 Maybe는 하나도 발행 되지 않고 종료 하는 것도 가능 합니다. 그래서 OnSuccess, OnComplete, onError 세가지 이벤트를 가집니다.   
+- merge : 최신 데이터 여부와 상관없이 각 Observable에서 발행하는 데이터를 그대로 출력합니다.
 ### N
 ### O
 - Observable  :  데이타가 발생 하는 클래스. 각종 생성 함수 들을 가지고 있다. 
@@ -49,7 +59,8 @@
 ### R
 - reduce : Maybe<T> reduce(BiFunction<T, T, T> reducer) ,   인자로 받은 reducer를 이용하여 발행된 데이타를 모두 합친 후 반환합니다.  리듀서의 첫번재 적용에서는 첫번째와 두번째 배포 데이타를 사용하며 세번째 부터는 첫번째로 앞선 결과값을 두번째로는 다음 배포 데이타를 전달 합니다. 
 - ReplaySubject : 구독자가 새로 생기면 발행 된 데이타를 처음부터 다시 발행 합니다.  따라서 메모리 누수를 주의 해야 합니다. 
-- merge : 최신 데이터 여부와 상관없이 각 Observable에서 발행하는 데이터를 그대로 출력합니다.
+- range : _//TODO_
+- repeat : _//TODO_
 ### S
 - Single : 단일 원소만 말행하고 종료되는 Observable 의 특수한 형태 입니다. _단 Observable 의 하위 구현체 거나 한건 아닙니다._  만약 두번째 원소가 발행 된다면. IllegalArgumentException 이 발생 합니다.
 - Subject : 차가운 Observable 을 뜨거운 Observable 로 변환 하여 줍니다. Observable 을 상속 하고 Observer 를 구현하여  Observable 도로 구독자로도 사용 될 수 있습니다.    
@@ -62,13 +73,18 @@
   - subscribe(Consumer<? super T> onNext,Consumer<? super Throwable>onError, Action onComplete)
   - subscribe(Consumer<? super T> onNext,Consumer<? super Throwable>onError, Action onComplete, Consumer<? super Disposable> onSubscribe)  
 - scan : reduce와 역할은 같으나 중간 누적 데이터를 다음 스트림으로 발행한다.
+- switchMap : _//TODO_
+- skipUntil : _//TODO_
 ### T
 - take : Observable<T> take(long count) :  앞에서 부터 몇개만 취득 한다. 
 - taskLast : Observable<T> takeLast(int count) : 뒤에서 부터 N개 만 취득한다. 
+- timer : _//TODO_
+- takeUntil : _//TODO_
 ### U
 - UnicastSubject : 오로지 하나의 구독자에게만 데이타를 발행 하는 Subject 첫번째 구독자 이후 나머지 구독자 들에게는 에러를 배포 한다. _(동작 확인필요)_
 ### V
 ### W
+- window : _//TODO_
 ### X
 ### Y
 ### Z
