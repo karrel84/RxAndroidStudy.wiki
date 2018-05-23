@@ -4,8 +4,8 @@
 ### 0-9
 ### A
 - AsyncSubject : Observable 에서 어떤 데이타가 발행 되던 간에 마지막에 발행 된 데이타만 구독자에게 전달 됩니다. 
-- amb : _//TODO_
-- all : Observable에서 데이터가 발행될 때 주어진 조건에 100% 맞으면 true를 반환, 아닐경우 _바로_ false를 반환
+- amb : <T> Observable<T> amb(Iterable<? extends ObservableSource<? extends T>> sources)  Iterable객체 파라미터로 받으며 그중에서 가장 먼저 데이터를 발행하는 Observable만 선택해서 값을 발행한다.
+- all : Observable에서 데이터가 발행될 때 주어진 조건에 100% 맞으면 true를 반환, 아닐경우 **바로** false를 반환
 ### B
 - BehaviorSubject : 생성시 기본값을 가지고 있으며,  구독 시 최근 값이나 기본값을 전달 하고, 이후 발생 되는 데이타를 전달 합니다. 
 - buffer : _//TODO_
