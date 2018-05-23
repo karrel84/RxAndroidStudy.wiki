@@ -5,13 +5,13 @@
 ### A
 - AsyncSubject : Observable 에서 어떤 데이타가 발행 되던 간에 마지막에 발행 된 데이타만 구독자에게 전달 됩니다. 
 - amb : _//TODO_
-- all : _//TODO_
+- all : Observable에서 데이터가 발행될 때 주어진 조건에 100% 맞으면 true를 반환, 아닐경우 _바로_ false를 반환
 ### B
 - BehaviorSubject : 생성시 기본값을 가지고 있으며,  구독 시 최근 값이나 기본값을 전달 하고, 이후 발생 되는 데이타를 전달 합니다. 
 - buffer : _//TODO_
 ### C
 - concat : 입력된 Observable을 Observable 단위로 이어 붙여줍니다.
-- ConnectableObservable : .publish()로 생성 되먀,  구독자가 subscribe 을 해도 바로 데이타를 발생 시키지 않고. connect()를 호출 한 이후 부터 데이타를 발행 합니다.  
+- ConnectableObservable : .publish()로 생성 되며,  구독자가 subscribe 을 해도 바로 데이타를 발생 시키지 않고. connect()를 호출 한 이후 부터 데이타를 발행 합니다.  
 - create :  Observable.create<T>{emitter : ObservableEmitter<T> -> {}}  emitter의 OnNext나 onError, onComplete 를 직접 호출 하여  데이타를 발생 할 수 있는 생성 함 수 입니다.  
 - combineLastest : 처음에 각 Observable에서 데이터를 발행한 후에는 어디서 값을 발행하던 최신 값으로 갱신합니다.
 - concatMap : _//TODO_
@@ -30,7 +30,7 @@
 - fromArray : Observable.fromArray(T...)  배열의 원소를 발행 해주는 함수 입니다. T... 형태의 인자를 받기 때문에 여러개의 인자를 전달 할 수 있지만 여러개의 배열을 전달 하면 배열의 개별 인자가 아닌 각각의 배열을 발행 합니다.
 - fromCallable : _//TODO_
 - fromFuture : _//TODO_   
-- fromPublisher : _//TODo_
+- fromPublisher : _//TODO_
 - fromIterable : Observable.fromIterable(Iterable<? extends T> source) Iterable 인터페이스를 구현한 객체의 내부 원소를 발행 하여 줍니다. 
   - 코틀린의 Array는 fromArray를 쓰지 않고 이 fromIterable을  쓰는데 ar.iterator()를 쓰지 않고. Observable.fromIterable(ar.toList()) 을 씁니다.  
   - 코틀린의 List는 역시 fromIterable 을 쓰는데 역시 Iterator()를 쓰지 않고.  fromIterable(li) 를 사용합니다.
