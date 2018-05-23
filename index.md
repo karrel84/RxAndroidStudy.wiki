@@ -28,6 +28,7 @@
 - fromIterable : Observable.fromIterable(Iterable<? extends T> source) Iterable 인터페이스를 구현한 객체의 내부 원소를 발행 하여 줍니다. 
   - 코틀린의 Array는 fromArray를 쓰지 않고 이 fromIterable을  쓰는데 ar.iterator()를 쓰지 않고. Observable.fromIterable(ar.toList()) 을 씁니다.  
   - 코틀린의 List는 역시 fromIterable 을 쓰는데 역시 Iterator()를 쓰지 않고.  fromIterable(li) 를 사용합니다.
+- Flowable : _//TODO_
 ### G
 ### H
 ### I
