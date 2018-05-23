@@ -1,0 +1,8 @@
+
+map
+
+flatMap
+
+filter
+
+reduce
