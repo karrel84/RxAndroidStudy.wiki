@@ -4,7 +4,7 @@
 ### 0-9
 ### A
 - AsyncSubject : Observable 에서 어떤 데이타가 발행 되던 간에 마지막에 발행 된 데이타만 구독자에게 전달 됩니다. 
-- amb : <T> Observable<T> amb(Iterable<? extends ObservableSource<? extends T>> sources)  Iterable객체 파라미터로 받으며 그중에서 가장 먼저 데이터를 발행하는 Observable만 선택해서 값을 발행한다.
+- amb : <T> Observable<T> amb(Iterable<? extends ObservableSource<? extends T>> sources),  Iterable객체 파라미터로 받으며 그중에서 가장 먼저 데이터를 발행하는 Observable만 선택해서 값을 발행한다.
 - all : Observable에서 데이터가 발행될 때 주어진 조건에 100% 맞으면 true를 반환, 아닐경우 **바로** false를 반환
 ### B
 - BehaviorSubject : 생성시 기본값을 가지고 있으며,  구독 시 최근 값이나 기본값을 전달 하고, 이후 발생 되는 데이타를 전달 합니다. 
@@ -14,7 +14,7 @@
 - ConnectableObservable : .publish()로 생성 되며,  구독자가 subscribe 을 해도 바로 데이타를 발생 시키지 않고. connect()를 호출 한 이후 부터 데이타를 발행 합니다.  
 - create :  Observable.create<T>{emitter : ObservableEmitter<T> -> {}}  emitter의 OnNext나 onError, onComplete 를 직접 호출 하여  데이타를 발생 할 수 있는 생성 함 수 입니다.  
 - combineLastest : 처음에 각 Observable에서 데이터를 발행한 후에는 어디서 값을 발행하던 최신 값으로 갱신합니다.
-- concatMap : <R> Observable<R> concatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper)   flatMap과 다르게 먼저 들어온 Observable을 순서대로 처리해서 결과를 내도록 보장해줍니다. A에서 A1, A2, A3을 발행하고, B에서 B1, B2, B3을 발행한다면, 결과는 A1, A2, A3, B1, B2, B3가 됩니다.
+- concatMap : <R> Observable<R> concatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper),   flatMap과 다르게 먼저 들어온 Observable을 순서대로 처리해서 결과를 내도록 보장해줍니다. A에서 A1, A2, A3을 발행하고, B에서 B1, B2, B3을 발행한다면, 결과는 A1, A2, A3, B1, B2, B3가 됩니다.
 ### D
  - Disposable interface :  subscribe 에서 반환 되고, Observable 에 더이상 데이타를 발행 하지 않도록 구독을 해지 하는 함수 입니다. 
  보통 Observable Contract 에 따르면 onComplete 가 호출 되면 자동으로 dispose()를 호출해서 구독 관계를 해지 합니다. dispose()와 isDispose()를 포함 하고 있습니다.  
@@ -36,8 +36,8 @@
   - 코틀린의 List는 역시 fromIterable 을 쓰는데 역시 Iterator()를 쓰지 않고.  fromIterable(li) 를 사용합니다.
 - Flowable : _//TODO_
 ### G
-- GroupedObservable : GroupedObservable<K, T> extends Observable<T>    Key와 Value 쌍으로 그룹화된 Observable로 getKey() 메서드를 통해 그룹을 구별할 수 있다.
-- groupBy : <K> Observable<GroupedObservable<K, T>> groupBy(Function<? super T, ? extends K> keySelector)    지정된 기준에 따라 GroupedObservable로 그룹화 한다.
+- GroupedObservable : GroupedObservable<K, T> extends Observable<T> ,   Key와 Value 쌍으로 그룹화된 Observable로 getKey() 메서드를 통해 그룹을 구별할 수 있다.
+- groupBy : <K> Observable<GroupedObservable<K, T>> groupBy(Function<? super T, ? extends K> keySelector),    지정된 기준에 따라 GroupedObservable로 그룹화 한다.
 ### H
 ### I
 - interval : _//TODO_
@@ -74,7 +74,7 @@
   - subscribe(Consumer<? super T> onNext,Consumer<? super Throwable>onError, Action onComplete)
   - subscribe(Consumer<? super T> onNext,Consumer<? super Throwable>onError, Action onComplete, Consumer<? super Disposable> onSubscribe)  
 - scan : reduce와 역할은 같으나 중간 누적 데이터를 다음 스트림으로 발행한다.
-- switchMap : <R> Observable<R> concatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper)    데이터를 발행 중 새로운 데이터가 들어오면 진행 중이던 작업을 바로 중단하고 새로운 데이터로 발행을 시작합니다. 여러 개의 값이 발행되었을 때 마지막에 들어온 값만 처리하고 싶을 때 사용합니다. 예를들어 센서 등의 값을 얻어와서 동적으로 처리하는 경우에 매우 유용합니다.
+- switchMap : <R> Observable<R> concatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper),    데이터를 발행 중 새로운 데이터가 들어오면 진행 중이던 작업을 바로 중단하고 새로운 데이터로 발행을 시작합니다. 여러 개의 값이 발행되었을 때 마지막에 들어온 값만 처리하고 싶을 때 사용합니다. 예를들어 센서 등의 값을 얻어와서 동적으로 처리하는 경우에 매우 유용합니다.
 - skipUntil : _//TODO_
 ### T
 - take : Observable<T> take(long count) :  앞에서 부터 몇개만 취득 한다. 
