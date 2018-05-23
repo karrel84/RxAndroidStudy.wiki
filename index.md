@@ -18,7 +18,7 @@
 ### D
  - Disposable interface :  subscribe 에서 반환 되고, Observable 에 더이상 데이타를 발행 하지 않도록 구독을 해지 하는 함수 입니다. 
  보통 Observable Contract 에 따르면 onComplete 가 호출 되면 자동으로 dispose()를 호출해서 구독 관계를 해지 합니다. dispose()와 isDispose()를 포함 하고 있습니다.  
-- defer : _//TODO_ 
+- defer : <T> Observable<T> defer(Callable<? extends Obvservable<? extends T>> supplier),  데이터 흐름 생성을 subscribe() 메서드를 호출할 때까지 미룰 수 있습니다. Callable 객체를 인자로 받기때문에 가능합니다. subscribe를 호출할 때마다 새로운 데이터 스트림을 생성하기 때문에 구독자가 다른 값을 발행 받습니다.
 - distinct : _//TODO_
  
 ### E
@@ -40,8 +40,9 @@
 - groupBy : <K> Observable<GroupedObservable<K, T>> groupBy(Function<? super T, ? extends K> keySelector),    지정된 기준에 따라 GroupedObservable로 그룹화 한다.
 ### H
 ### I
-- interval : _//TODO_
-- intervalRange : _//TODO_
+- interval : interval(long period, TimeUnit unit), 일정시간(period)을 쉬었다가 데이터를 발행합니다.    
+interval(long initialDelay, long period, TimeUnit unit), 초기 지연 시간후에 첫번째 데이터를 발행하고 일정시간을 쉬었다가 데이터를 발행합니다. `@SchedulerSupport(SchedulerSupport.COMPUTATION)` 애너테이션이 정의되어 있는데 이는 현재 스레드가 아닌 계산을 위한 별도 스레드(스케줄러)에서 동작함을 의미합니다.
+- intervalRange : interval() 과 range()을 혼합한 기능으로 일정시간 간격으로 n부터 m개의 값을 발행합니다.
 ### J
 - just : Observable.Just(T!, ... )  주어진 아이템들을 발행 해줍니다. 원형에서 볼 수 있듯이 null 을 파라미터로 줄 수 없습니다. 단 Rxjava 에서 인자는 10개까지만 가능하다. 
 ### K
@@ -60,8 +61,8 @@
 ### R
 - reduce : Maybe<T> reduce(BiFunction<T, T, T> reducer) ,   인자로 받은 reducer를 이용하여 발행된 데이타를 모두 합친 후 반환합니다.  리듀서의 첫번재 적용에서는 첫번째와 두번째 배포 데이타를 사용하며 세번째 부터는 첫번째로 앞선 결과값을 두번째로는 다음 배포 데이타를 전달 합니다. 
 - ReplaySubject : 구독자가 새로 생기면 발행 된 데이타를 처음부터 다시 발행 합니다.  따라서 메모리 누수를 주의 해야 합니다. 
-- range : _//TODO_
-- repeat : _//TODO_
+- range : 주어진 n부터 m개의 Integer 객체를 발행합니다. interval, timer와 다르게 Long 타입이 아닌 Integer 타입 발행하는 것과 다른 스레드에서 실행하지 않는다는 점을 기억.
+- repeat : Observable에서 발행한 값을 무한히 반복해서 발행합니다. repeat 메서드에 인자를 입력하지 않으면 Long.MAX_VALUE (2^63 - 1) 번만큼 호출합니다. repeat(N)로 입력하면 N번만큼 반복 실행합니다.
 ### S
 - Single : 단일 원소만 말행하고 종료되는 Observable 의 특수한 형태 입니다. _단 Observable 의 하위 구현체 거나 한건 아닙니다._  만약 두번째 원소가 발행 된다면. IllegalArgumentException 이 발생 합니다.
 - Subject : 차가운 Observable 을 뜨거운 Observable 로 변환 하여 줍니다. Observable 을 상속 하고 Observer 를 구현하여  Observable 도로 구독자로도 사용 될 수 있습니다.    
@@ -75,12 +76,12 @@
   - subscribe(Consumer<? super T> onNext,Consumer<? super Throwable>onError, Action onComplete, Consumer<? super Disposable> onSubscribe)  
 - scan : reduce와 역할은 같으나 중간 누적 데이터를 다음 스트림으로 발행한다.
 - switchMap : <R> Observable<R> concatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper),    데이터를 발행 중 새로운 데이터가 들어오면 진행 중이던 작업을 바로 중단하고 새로운 데이터로 발행을 시작합니다. 여러 개의 값이 발행되었을 때 마지막에 들어온 값만 처리하고 싶을 때 사용합니다. 예를들어 센서 등의 값을 얻어와서 동적으로 처리하는 경우에 매우 유용합니다.
-- skipUntil : _//TODO_
+- skipUntil : takeUntil 함수와 반대로 다른 Observable에서 데이터가 발행하기 전까지 현재 Observable을 발행하지 않고 건너뛰다가 다른 observable에서 데이터를 발행하는 순간부터 현재 Observable의 데이터를 발행합니다.
 ### T
 - take : Observable<T> take(long count) :  앞에서 부터 몇개만 취득 한다. 
 - taskLast : Observable<T> takeLast(int count) : 뒤에서 부터 N개 만 취득한다. 
-- timer : _//TODO_
-- takeUntil : _//TODO_
+- timer : 일정시간이 지난 후 **한 번만** 실행하는 함수입니다.
+- takeUntil : 다른 Observable에서 데이터가 발행되기 전까지만 현재 Observable을 채택합니다. 인자로 받는 Observable에서 어떤 값을 발행하면 현재 Observable의 데이터 발행을 중단하고 즉시 완료합니다. 
 ### U
 - UnicastSubject : 오로지 하나의 구독자에게만 데이타를 발행 하는 Subject 첫번째 구독자 이후 나머지 구독자 들에게는 에러를 배포 한다. _(동작 확인필요)_
 ### V
@@ -90,4 +91,5 @@
 ### Y
 ### Z
 - zip : 입력 Observable에서 데이터를 모두 새로 발행했을 때 그것을 합해줍니다.
+- zipWith : zip 함수와 동일하지만 입력 Observable을 다양한 함수와 조합하면서 호출할 수 있습니다.
  
