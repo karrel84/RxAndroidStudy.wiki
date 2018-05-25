@@ -11,6 +11,7 @@
 - buffer : _//TODO_
 ### C
 - concat : 입력된 Observable을 Observable 단위로 이어 붙여줍니다.
+- concatWith : concat처럼 현재 Observable에 새로운 Observable을 결합할 수 있다. 차이점이 하나 있는데 concat은 Observable 2개를 인자로 받지만 concatWith은 현재 Observable에 새로운 Observable을 결합하는 방식이므로 Observable 인자를 하나 받는다.
 - ConnectableObservable : .publish()로 생성 되며,  구독자가 subscribe 을 해도 바로 데이타를 발생 시키지 않고. connect()를 호출 한 이후 부터 데이타를 발행 합니다.  
 - create :  Observable.create<T>{emitter : ObservableEmitter<T> -> {}}  emitter의 OnNext나 onError, onComplete 를 직접 호출 하여  데이타를 발생 할 수 있는 생성 함 수 입니다.  
 - combineLastest : 처음에 각 Observable에서 데이터를 발행한 후에는 어디서 값을 발행하던 최신 값으로 갱신합니다.
