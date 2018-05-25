@@ -78,6 +78,7 @@ interval(long initialDelay, long period, TimeUnit unit), 초기 지연 시간후
 - scan : reduce와 역할은 같으나 중간 누적 데이터를 다음 스트림으로 발행한다.
 - switchMap : <R> Observable<R> concatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper),    데이터를 발행 중 새로운 데이터가 들어오면 진행 중이던 작업을 바로 중단하고 새로운 데이터로 발행을 시작합니다. 여러 개의 값이 발행되었을 때 마지막에 들어온 값만 처리하고 싶을 때 사용합니다. 예를들어 센서 등의 값을 얻어와서 동적으로 처리하는 경우에 매우 유용합니다.
 - skipUntil : takeUntil 함수와 반대로 다른 Observable에서 데이터가 발행하기 전까지 현재 Observable을 발행하지 않고 건너뛰다가 다른 observable에서 데이터를 발행하는 순간부터 현재 Observable의 데이터를 발행합니다.
+- share : ConnectableObservable 클래스의 publish() 와 refCount()를 사용하여 cold Observable을 hot Observable로 변환시켜줍니다. 
 ### T
 - take : Observable<T> take(long count) :  앞에서 부터 몇개만 취득 한다. 
 - taskLast : Observable<T> takeLast(int count) : 뒤에서 부터 N개 만 취득한다. 
