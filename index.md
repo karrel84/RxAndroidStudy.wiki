@@ -8,7 +8,8 @@
 - all : Observable에서 데이터가 발행될 때 주어진 조건에 100% 맞으면 true를 반환, 아닐경우 **바로** false를 반환
 ### B
 - BehaviorSubject : 생성시 기본값을 가지고 있으며,  구독 시 최근 값이나 기본값을 전달 하고, 이후 발생 되는 데이타를 전달 합니다. 
-- buffer : _//TODO_
+- buffer : 일정시간 or 지정된 개수만큼 데이터를 모아두었다가 한꺼번에 발행해준다. 
+- blockingForEach : _//TODO_
 ### C
 - concat : 입력된 Observable을 Observable 단위로 이어 붙여줍니다.
 - concatWith : concat처럼 현재 Observable에 새로운 Observable을 결합할 수 있다. 차이점이 하나 있는데 concat은 Observable 2개를 인자로 받지만 concatWith은 현재 Observable에 새로운 Observable을 결합하는 방식이므로 Observable 인자를 하나 받는다.
@@ -64,6 +65,9 @@ interval(long initialDelay, long period, TimeUnit unit), 초기 지연 시간후
 - ReplaySubject : 구독자가 새로 생기면 발행 된 데이타를 처음부터 다시 발행 합니다.  따라서 메모리 누수를 주의 해야 합니다. 
 - range : 주어진 n부터 m개의 Integer 객체를 발행합니다. interval, timer와 다르게 Long 타입이 아닌 Integer 타입 발행하는 것과 다른 스레드에서 실행하지 않는다는 점을 기억.
 - repeat : Observable에서 발행한 값을 무한히 반복해서 발행합니다. repeat 메서드에 인자를 입력하지 않으면 Long.MAX_VALUE (2^63 - 1) 번만큼 호출합니다. repeat(N)로 입력하면 N번만큼 반복 실행합니다.
+- retry : 지정된 횟수만큼 재시도합니다
+- retryUntil : 조건에 만족할 때 까지 재시도합니다.
+- retryWhen : 에러 발생시 Throwable을 흘려보내고 지정된 시간후에 재시도합니다. 
 ### S
 - Single : 단일 원소만 말행하고 종료되는 Observable 의 특수한 형태 입니다. _단 Observable 의 하위 구현체 거나 한건 아닙니다._  만약 두번째 원소가 발행 된다면. IllegalArgumentException 이 발생 합니다.
 - Subject : 차가운 Observable 을 뜨거운 Observable 로 변환 하여 줍니다. Observable 을 상속 하고 Observer 를 구현하여  Observable 도로 구독자로도 사용 될 수 있습니다.    
@@ -79,6 +83,7 @@ interval(long initialDelay, long period, TimeUnit unit), 초기 지연 시간후
 - switchMap : <R> Observable<R> concatMap(Function<? super T, ? extends ObservableSource<? extends R>> mapper),    데이터를 발행 중 새로운 데이터가 들어오면 진행 중이던 작업을 바로 중단하고 새로운 데이터로 발행을 시작합니다. 여러 개의 값이 발행되었을 때 마지막에 들어온 값만 처리하고 싶을 때 사용합니다. 예를들어 센서 등의 값을 얻어와서 동적으로 처리하는 경우에 매우 유용합니다.
 - skipUntil : takeUntil 함수와 반대로 다른 Observable에서 데이터가 발행하기 전까지 현재 Observable을 발행하지 않고 건너뛰다가 다른 observable에서 데이터를 발행하는 순간부터 현재 Observable의 데이터를 발행합니다.
 - share : ConnectableObservable 클래스의 publish() 와 refCount()를 사용하여 cold Observable을 hot Observable로 변환시켜줍니다. 
+- sample : 특정 시간 간격마다 가장 최신의 데이터만 발행하고 나머지는 무시합니다. emitLast = true로 주는 경우 onComplete() 후에 맨 마지막 데이터도 발행합니다.
 ### T
 - take : Observable<T> take(long count) :  앞에서 부터 몇개만 취득 한다. 
 - taskLast : Observable<T> takeLast(int count) : 뒤에서 부터 N개 만 취득한다. 
